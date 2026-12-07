@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Riwayat pemesanan Rapi Barbershop: statistik, filter status, dan pengelolaan pesanan.">
+  <title>Riwayat | Rapi Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">Rapi<span> Barbershop</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+      <nav aria-label="Menu utama">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="booking.html">Pesan Sekarang</a></li>
+          <li><a href="riwayat.html">Riwayat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="judulRiwayat">
+      <div class="container">
+        <h1 id="judulRiwayat">Riwayat Pemesanan</h1>
+        <p>Pantau, ubah status, dan kelola semua pemesanan pelanggan.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Data pemesanan">
+      <div class="container">
+        <div class="stats" aria-label="Ringkasan statistik">
+          <div class="card stat"><span class="muted">Total Pesanan</span><strong id="statTotal">0</strong></div>
+          <div class="card stat"><span class="muted">Menunggu</span><strong id="statMenunggu">0</strong></div>
+          <div class="card stat"><span class="muted">Selesai</span><strong id="statSelesai">0</strong></div>
+          <div class="card stat"><span class="muted">Pendapatan (Selesai)</span><strong id="statPendapatan">Rp 0</strong><small class="muted" id="statRata"></small></div>
+        </div>
+        <p class="muted" id="statPopuler"></p>
+
+        <h2 style="font-size:1.3rem">Ringkasan per Barber</h2>
+        <div class="grid grid-3" id="ringkasanBarber" style="margin-bottom:2rem"></div>
+
+        <div class="toolbar">
+          <input type="search" id="cariRiwayat" placeholder="Cari nama atau kode..." aria-label="Cari pemesanan">
+          <select id="filterStatus" aria-label="Filter status">
+            <option value="Semua">Semua status</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemo">Isi Data Contoh</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCsv">Unduh CSV</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnClear">Hapus Semua</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tabelRiwayat">
+            <caption>Daftar pemesanan</caption>
+            <thead>
+              <tr><th>Kode</th><th>Pelanggan</th><th>Layanan</th><th>Barber</th><th>Jadwal</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="bodyRiwayat"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="emptyRiwayat">Belum ada pemesanan. <a href="booking.html">Buat pesanan pertama</a> atau tekan Isi Data Contoh.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h3>Rapi Barbershop</h3>
+          <p>Potong rambut rapi, nyaman, dan tanpa antre. Pesan jadwal dan barber favoritmu secara online.</p>
+        </section>
+        <section>
+          <h3>Jam Operasional</h3>
+          <ul>
+            <li>Setiap hari</li>
+            <li>09.00 - 21.00 WIB</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Kontak</h3>
+          <ul>
+            <li>Jl. Contoh No. 12, Serang, Banten</li>
+            <li>0812-3456-7890</li>
+            <li><a href="mailto:halo@rapibarbershop.id">halo@rapibarbershop.id</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Rapi Barbershop. Project UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="common.js"></script>
+  <script src="riwayat.js"></script>
+</body>
+</html>

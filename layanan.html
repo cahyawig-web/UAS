@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daftar layanan dan jenis potongan rambut Rapi Barbershop lengkap dengan harga dan durasi.">
+  <title>Layanan | Rapi Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">Rapi<span> Barbershop</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+      <nav aria-label="Menu utama">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="booking.html">Pesan Sekarang</a></li>
+          <li><a href="riwayat.html">Riwayat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="judulLayanan">
+      <div class="container">
+        <h1 id="judulLayanan">Layanan &amp; Jenis Potongan</h1>
+        <p>Cari, saring, dan urutkan layanan sesuai kebutuhanmu.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Daftar layanan">
+      <div class="container">
+        <div class="toolbar" role="search">
+          <input type="search" id="searchLayanan" placeholder="Cari layanan..." aria-label="Cari layanan">
+          <div class="filter-group" id="filterKategori" role="group" aria-label="Filter kategori">
+            <button type="button" class="filter-btn active" data-kategori="Semua">Semua</button>
+            <button type="button" class="filter-btn" data-kategori="Potong Rambut">Potong Rambut</button>
+            <button type="button" class="filter-btn" data-kategori="Perawatan">Perawatan</button>
+            <button type="button" class="filter-btn" data-kategori="Paket">Paket</button>
+          </div>
+          <select id="sortLayanan" aria-label="Urutkan layanan">
+            <option value="default">Urutan awal</option>
+            <option value="termurah">Harga termurah</option>
+            <option value="termahal">Harga termahal</option>
+            <option value="nama">Nama A-Z</option>
+          </select>
+        </div>
+        <p class="muted" id="resultCount" aria-live="polite"></p>
+        <div class="grid grid-4" id="serviceGrid"></div>
+        <p class="empty-state" id="emptyState">Layanan tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h3>Rapi Barbershop</h3>
+          <p>Potong rambut rapi, nyaman, dan tanpa antre. Pesan jadwal dan barber favoritmu secara online.</p>
+        </section>
+        <section>
+          <h3>Jam Operasional</h3>
+          <ul>
+            <li>Setiap hari</li>
+            <li>09.00 - 21.00 WIB</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Kontak</h3>
+          <ul>
+            <li>Jl. Contoh No. 12, Serang, Banten</li>
+            <li>0812-3456-7890</li>
+            <li><a href="mailto:halo@rapibarbershop.id">halo@rapibarbershop.id</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Rapi Barbershop. Project UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="common.js"></script>
+  <script src="layanan.js"></script>
+</body>
+</html>

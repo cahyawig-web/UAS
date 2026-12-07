@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rapi Barbershop: pesan layanan potong rambut dan pilih barber favoritmu secara online.">
+  <title>Beranda | Rapi Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">Rapi<span> Barbershop</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+      <nav aria-label="Menu utama">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="booking.html">Pesan Sekarang</a></li>
+          <li><a href="riwayat.html">Riwayat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="judulHero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Barbershop Modern di Serang</p>
+          <h1 id="judulHero">Tampil <em>Rapi</em>, Percaya Diri</h1>
+          <p>Pilih jenis potongan, tentukan barber favorit, dan pesan jadwalmu dalam hitungan menit. Tanpa antre, tanpa ribet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="booking.html">Pesan Sekarang</a>
+            <a class="btn btn-light" href="layanan.html">Lihat Layanan</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Informasi singkat">
+          <h3>Info Singkat</h3>
+          <ul>
+            <li><span>Jam buka</span><strong>09.00 - 21.00</strong></li>
+            <li><span>Jumlah layanan</span><strong id="infoLayanan">-</strong></li>
+            <li><span>Jumlah barber</span><strong id="infoBarber">-</strong></li>
+            <li><span>Pesanan tercatat</span><strong id="infoPesanan">0</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="judulUnggulan">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Layanan</p>
+          <h2 id="judulUnggulan">Layanan Unggulan</h2>
+          <p>Pilihan favorit pelanggan kami. Lihat semua layanan di halaman Layanan.</p>
+        </header>
+        <div class="grid grid-3" id="featuredServices"></div>
+        <p style="text-align:center;margin-top:2rem"><a class="btn btn-outline" href="layanan.html">Semua Layanan</a></p>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="judulBarber">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Tim Kami</p>
+          <h2 id="judulBarber">Barber Berpengalaman</h2>
+          <p>Pilih barber sesuai gaya rambut yang kamu inginkan.</p>
+        </header>
+        <div class="grid grid-3" id="barberList"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="judulCara">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Mudah</p>
+          <h2 id="judulCara">Cara Memesan</h2>
+        </header>
+        <ol class="steps">
+          <li><h3>Pilih Layanan</h3><p class="muted">Tentukan jenis potongan atau perawatan yang kamu mau.</p></li>
+          <li><h3>Pilih Barber</h3><p class="muted">Pilih barber favorit sesuai spesialisasinya.</p></li>
+          <li><h3>Tentukan Jadwal</h3><p class="muted">Pilih tanggal dan jam yang masih tersedia.</p></li>
+          <li><h3>Konfirmasi</h3><p class="muted">Isi data diri, cek total biaya, lalu simpan pesanan.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="judulFaq">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="judulFaq">Pertanyaan Umum</h2>
+        </header>
+        <div class="faq" id="faq">
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Apakah harus memesan terlebih dahulu?</button>
+            <div class="faq-a"><p>Disarankan memesan lebih dulu agar jadwal dan barber pilihanmu terjamin tersedia.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Bagaimana jika ingin membatalkan pesanan?</button>
+            <div class="faq-a"><p>Buka halaman Riwayat, lalu tekan tombol Batalkan pada pesanan yang masih berstatus Menunggu.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Apakah ada kode promo?</button>
+            <div class="faq-a"><p>Ada. Coba kode RAPI10 (diskon 10%) atau HEMAT5K (potongan Rp5.000) pada halaman pemesanan.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">Jam berapa barbershop buka?</button>
+            <div class="faq-a"><p>Kami buka setiap hari pukul 09.00 sampai 21.00 WIB.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h3>Rapi Barbershop</h3>
+          <p>Potong rambut rapi, nyaman, dan tanpa antre. Pesan jadwal dan barber favoritmu secara online.</p>
+        </section>
+        <section>
+          <h3>Jam Operasional</h3>
+          <ul>
+            <li>Setiap hari</li>
+            <li>09.00 - 21.00 WIB</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Kontak</h3>
+          <ul>
+            <li>Jl. Contoh No. 12, Serang, Banten</li>
+            <li>0812-3456-7890</li>
+            <li><a href="mailto:halo@rapibarbershop.id">halo@rapibarbershop.id</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Rapi Barbershop. Project UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="common.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pesan layanan barbershop: pilih layanan, barber, tanggal, dan jam.">
+  <title>Pesan Sekarang | Rapi Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">Rapi<span> Barbershop</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+      <nav aria-label="Menu utama">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="booking.html">Pesan Sekarang</a></li>
+          <li><a href="riwayat.html">Riwayat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="judulBooking">
+      <div class="container">
+        <h1 id="judulBooking">Pesan Layanan</h1>
+        <p>Isi formulir berikut untuk memesan jadwal potong rambutmu.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Formulir pemesanan">
+      <div class="container booking-layout">
+        <form id="bookingForm" class="card" novalidate>
+          <div class="form-grid">
+            <div class="field" id="f-nama">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" autocomplete="name">
+              <span class="error-msg" id="err-nama"></span>
+            </div>
+            <div class="field" id="f-telepon">
+              <label for="telepon">Nomor Telepon / WhatsApp</label>
+              <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890" autocomplete="tel">
+              <span class="error-msg" id="err-telepon"></span>
+            </div>
+            <div class="field" id="f-layanan">
+              <label for="layanan">Jenis Layanan</label>
+              <select id="layanan" name="layanan"><option value="">-- Pilih layanan --</option></select>
+              <span class="error-msg" id="err-layanan"></span>
+            </div>
+            <fieldset class="field" id="f-tambahan">
+              <legend>Layanan Tambahan (opsional)</legend>
+              <div class="addon-list" id="tambahanOptions"></div>
+            </fieldset>
+            <fieldset class="field" id="f-barber">
+              <legend>Pilih Barber</legend>
+              <div class="barber-options" id="barberOptions"></div>
+              <span class="error-msg" id="err-barber"></span>
+            </fieldset>
+            <div class="field" id="f-tanggal">
+              <label for="tanggal">Tanggal</label>
+              <input type="date" id="tanggal" name="tanggal">
+              <span class="error-msg" id="err-tanggal"></span>
+            </div>
+            <fieldset class="field" id="f-jam">
+              <legend>Jam (slot yang dicoret sudah terisi)</legend>
+              <div class="slot-grid" id="slotGrid"></div>
+              <span class="hint muted" id="slotHint">Pilih barber dan tanggal terlebih dahulu.</span>
+              <span class="error-msg" id="err-jam"></span>
+            </fieldset>
+            <div class="field" id="f-catatan">
+              <label for="catatan">Catatan (opsional)</label>
+              <textarea id="catatan" name="catatan" rows="3" maxlength="150" placeholder="Contoh: fade tipis di samping, atas 3 cm"></textarea>
+            </div>
+            <div class="field" id="f-promo">
+              <label for="promo">Kode Promo (opsional)</label>
+              <div class="promo-row">
+                <input type="text" id="promo" name="promo" placeholder="RAPI10 atau HEMAT5K">
+                <button type="button" class="btn btn-outline" id="btnPromo">Terapkan</button>
+              </div>
+              <span class="hint" id="promoHint"></span>
+            </div>
+            <button type="submit" class="btn btn-gold">Simpan Pesanan</button>
+          </div>
+        </form>
+
+        <aside class="card summary" aria-label="Ringkasan pesanan">
+          <h2 style="font-size:1.3rem">Ringkasan</h2>
+          <dl>
+            <div class="row"><dt>Layanan</dt><dd id="sumLayanan">-</dd></div>
+            <div class="row"><dt>Tambahan</dt><dd id="sumTambahan">-</dd></div>
+            <div class="row"><dt>Barber</dt><dd id="sumBarber">-</dd></div>
+            <div class="row"><dt>Tanggal</dt><dd id="sumTanggal">-</dd></div>
+            <div class="row"><dt>Jam mulai</dt><dd id="sumJam">-</dd></div>
+            <div class="row"><dt>Total durasi</dt><dd id="sumDurasi">0 menit</dd></div>
+            <div class="row"><dt>Estimasi selesai</dt><dd id="sumSelesai">-</dd></div>
+            <div class="row"><dt>Subtotal</dt><dd id="sumHarga">Rp 0</dd></div>
+            <div class="row"><dt>Diskon promo</dt><dd id="sumDiskon">- Rp 0</dd></div>
+            <div class="row total"><dt>Total</dt><dd id="sumTotal">Rp 0</dd></div>
+            <div class="row"><dt>DP <span id="dpPersen">30</span>% (dibayar sekarang)</dt><dd id="sumDp">Rp 0</dd></div>
+            <div class="row"><dt>Sisa (bayar di tempat)</dt><dd id="sumSisa">Rp 0</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="container" id="successBox" hidden>
+        <div class="card success-box">
+          <div class="check" aria-hidden="true">&#9989;</div>
+          <h2>Pesanan Berhasil Disimpan</h2>
+          <p class="muted">Tunjukkan kode berikut saat datang ke barbershop.</p>
+          <div class="kode-box" id="kodeBooking">BRB-0000</div>
+          <p id="detailBooking"></p>
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn btn-gold" href="riwayat.html">Lihat Riwayat</a>
+            <button type="button" class="btn btn-outline" id="btnBaru">Buat Pesanan Lain</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h3>Rapi Barbershop</h3>
+          <p>Potong rambut rapi, nyaman, dan tanpa antre. Pesan jadwal dan barber favoritmu secara online.</p>
+        </section>
+        <section>
+          <h3>Jam Operasional</h3>
+          <ul>
+            <li>Setiap hari</li>
+            <li>09.00 - 21.00 WIB</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Kontak</h3>
+          <ul>
+            <li>Jl. Contoh No. 12, Serang, Banten</li>
+            <li>0812-3456-7890</li>
+            <li><a href="mailto:halo@rapibarbershop.id">halo@rapibarbershop.id</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Rapi Barbershop. Project UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="common.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
